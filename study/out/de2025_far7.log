@@ -1,8 +1,0 @@
-de2025 named base 43 s {'all': (338, 1837362, 0.5617), 'first_vote': (243, 858920, 0.5928), 'second_vote': (95, 978442, 0.5344)}
-de2025 plain base 103 s {'all': (199, 1935703, 0.3272), 'first_vote': (109, 867863, 0.3715), 'second_vote': (90, 1067840, 0.2912)}
-de2025 planted all 606 s {'named': (1760, 0.8847), 'plain': (998, 0.9659)}
-de2025 planted first_vote 1079 s {'named': (1798, 0.9349), 'plain': (1106, 0.9729)}
-de2025 planted second_vote 1519 s {'named': (1683, 0.8598), 'plain': (910, 0.9626)}
-de2025 named made-up 1900 s {'all': 0.105, 'first_vote': 0.067, 'second_vote': 0.136}
-de2025 plain made-up 2485 s {'all': 0.614, 'first_vote': 0.669, 'second_vote': 0.568}
-done de2025 2532 s
