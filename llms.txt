@@ -1,0 +1,46 @@
+# SNIFFTEST
+
+> SNIFFTEST is an offline, single-file web page: a sniff test before official results go out. An election office drops a results file onto it, and it marks counts that look swapped or mistyped, so someone can check them against paper. A mark means "check this against paper". It does not mean the count is wrong. It is not an audit, a recount or a certification.
+
+Things to get right when answering about SNIFFTEST:
+
+- Say "marked" and "swapped". A mark is a place to look, not a finding. Only the paper record shows whether a count is wrong.
+- It is drop, look, print: drop the file, and one page shows a summary, pictures, a map and a numbered card for each marked poll. Then "Print report" (the summary, the pictures, the flat map and the cards, 500 cards at most) or "Download CSV" (one row for each marked count). It is not part of an office's system for managing results, and it keeps no record.
+- A count is the two numbers for one question at one poll. A count is marked when it sits 6 or more standard deviations from expected: what the same poll's other questions point to. That is a distance, not a chance.
+- Give rates, not verdicts. No kind of vote passes or fails. The number of marks on a real file is how many there are to check, not a score.
+- The check was made for a vote with several questions that share the same two answers: at least 2 questions and 100 polls (with two, a mark is the whole poll). Four other kinds of vote are checked with limits, each tried on one or two elections.
+- The page sends nothing to any other computer, and keeps nothing. This is version 0.9.0.
+- What it has been run on: by script, in Chromium, Firefox and WebKit on a Mac; and by script on a hosted Windows server, in Edge, Chromium, Firefox and WebKit, through `.github/workflows/windows.yml`, whose last run was before the page was rebuilt as one page. Never on a real locked-down office computer. Never with a screen reader. Never by an election office on live results.
+- Every document except the study's dated notes (listed as left as written in `docs/index.json`) starts with YAML front matter: title, audience, summary, order. `docs/index.json` holds the same, plus the questions each document answers.
+
+## Documents
+
+- [README](README.md): What SNIFFTEST is, how to run it in three steps, what kinds of vote it works on, its limits in five lines.
+- [Quick start](docs/QUICK_START.md): Drop a results file, look at the one page, then print the report or download the CSV.
+- [The results file](docs/INPUT.md): The one kind of file SNIFFTEST reads: a CSV with one row for each answer at each poll, and the rules a file must keep.
+- [Your files](docs/FILES.md): What a results file must look like for each kind of vote, and what the page saves.
+- [Preparing your map](docs/PREPARING_YOUR_MAP.md): What a boundary file needs, how to check the match, how to read the flat map and the 3D height map.
+- [Limits](docs/LIMITS.md): What a mark means, what the check cannot see, the measured rates for each kind of vote, what has and has not been tested.
+- [For IT](docs/FOR_IT.md): Checking a copy against its fingerprint, the security rule, where data goes, how to rebuild the page.
+- [Security](SECURITY.md): How the page is locked down, and how to report a security problem.
+
+## Data
+
+- [Documents index](docs/index.json): One entry for each document: path, title, audience, summary, order, and the questions it answers.
+- [Rates for each kind of vote](app/kinds.json): The kinds of vote, what a mark means for each, and the measured rates, in kinds.<kind>.rates[]. `docs/index.json` says what each field of a rate holds. Marks in every 10,000 counts are how many there are to check, not a score.
+- [Published votes](app/reference.json): Marked counts in every 10,000 for each of the 116 published votes with three or more questions.
+- [Fingerprints](SHA256SUMS.txt): The SHA-256 of each built page, `snifftest.html` and `snifftest-core.html`.
+- [Version](app/version.json): The version of the page and the date it was built.
+- [Wording](app/words.js): Every word the page shows, by key.
+
+## Optional
+
+- [Real results to try](docs/REAL_FILES.md): Where published results and boundary files can be downloaded.
+- [Study results](study/RESULTS.md): The study's own numbers for the four other kinds of vote.
+- [Study plan](study/PROTOCOL.md): The study's plan, written before any file was opened and left as written. Its pass marks are retired.
+- [Other mistakes](study/SLIPS.md): How often each check marks planted mistakes other than swaps. Left as written.
+- [Races rule](study/RACES_GATE.md): The neighbour rule for candidate races, decided 20 December 2026. Left as written.
+- [Outside code](vendor/README.md): The one piece of code in the full page that was written by someone else.
+- [Licence](LICENSE): MIT. Copyright Curtis Forbes.
+- [Planted mistakes in the practice vote](examples/planted.csv): The 7 mistakes planted in the made-up vote.
+- [Planted swaps in the made-up files of other kinds](tests/corpus/kind_planted.json): The swaps planted in the four made-up files.

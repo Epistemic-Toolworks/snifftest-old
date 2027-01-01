@@ -1,0 +1,175 @@
+{
+ "kind_rounds.csv": [
+  [
+   "0391",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0304",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0787",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0131",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0019",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0355",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0012",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ],
+  [
+   "0160",
+   "Round 2 - Avery",
+   "Round 2 - Brook"
+  ]
+ ],
+ "kind_two_votes.csv": [
+  [
+   "1-0063",
+   "Candidate vote - Red",
+   "Candidate vote - Green"
+  ],
+  [
+   "1-0046",
+   "Candidate vote - Red",
+   "Candidate vote - Green"
+  ],
+  [
+   "1-0138",
+   "Candidate vote - Blue",
+   "Candidate vote - Green"
+  ],
+  [
+   "4-0038",
+   "Candidate vote - Red",
+   "Candidate vote - Blue"
+  ],
+  [
+   "2-0119",
+   "Party vote - Blue",
+   "Party vote - Red"
+  ],
+  [
+   "4-0021",
+   "Party vote - Red",
+   "Party vote - Green"
+  ],
+  [
+   "2-0143",
+   "Party vote - Red",
+   "Party vote - Green"
+  ],
+  [
+   "3-0038",
+   "Party vote - Blue",
+   "Party vote - Red"
+  ]
+ ],
+ "kind_lists.csv": [
+  [
+   "0015",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0457",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0413",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0173",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0877",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0283",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0064",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0667",
+   "Council - Red",
+   "Council - Blue"
+  ]
+ ],
+ "kind_contests.csv": [
+  [
+   "0198",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0851",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0539",
+   "Council - Red",
+   "Council - Blue"
+  ],
+  [
+   "0095",
+   "Mayor - Okafor",
+   "Mayor - Lindqvist"
+  ],
+  [
+   "0308",
+   "Mayor - Okafor",
+   "Mayor - Lindqvist"
+  ],
+  [
+   "0658",
+   "Mayor - Okafor",
+   "Mayor - Lindqvist"
+  ],
+  [
+   "0054",
+   "Board - Unity",
+   "Board - Forward"
+  ],
+  [
+   "0443",
+   "Board - Unity",
+   "Board - Forward"
+  ],
+  [
+   "0640",
+   "Board - Unity",
+   "Board - Forward"
+  ]
+ ]
+}

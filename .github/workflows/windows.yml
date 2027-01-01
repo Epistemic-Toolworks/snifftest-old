@@ -1,0 +1,32 @@
+# Runs the page's own tests on Windows, in Edge, Chromium, Firefox and WebKit.
+# Nothing here is needed to use SNIFFTEST. It runs on a push, or by hand from the Actions tab.
+name: Windows
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install chromium firefox webkit
+      - name: The pages in the repository are the ones the sources build
+        shell: bash
+        run: |
+          python build.py
+          git diff --exit-code -- snifftest.html snifftest-core.html SHA256SUMS.txt
+      - name: Fingerprints, checked the way For IT says to
+        shell: pwsh
+        run: |
+          certutil -hashfile snifftest.html SHA256
+          certutil -hashfile snifftest-core.html SHA256
+          Get-Content SHA256SUMS.txt
+      - run: node --test "tests/node/*.test.js"
+      - run: node tests/browser.mjs edge chromium firefox webkit

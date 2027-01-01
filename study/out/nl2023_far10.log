@@ -1,0 +1,8 @@
+nl2023 named base 1 s {'all': (7, 99646, 0.087)}
+nl2023 plain base 2 s {'all': (37, 99649, 0.0525)}
+nl2023 extra base 2 s {'all': (0, 99687, 0.0734)}
+nl2023 planted all 22 s {'named': (268, 0.8694), 'plain': (160, 0.925), 'extra': (232, 0.9353)}
+nl2023 named made-up 28 s {'all': 0.12}
+nl2023 plain made-up 33 s {'all': 0.64}
+nl2023 extra made-up 37 s {'all': 0.0}
+done nl2023 41 s

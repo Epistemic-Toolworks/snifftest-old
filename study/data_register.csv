@@ -1,0 +1,50 @@
+jurisdiction,publisher,kind_of_vote,lowest_level,bulk_download,licence_words,fields_beyond_votes,channel_split,first_numbers_kept_apart,held_by_us,evidence,notes
+Canada (federal),Elections Canada,one seat one round,polling station,CSV per district or all Canada (elections.ca official voting results raw data; 2015 2019 2021 2025),"open.canada.ca record says Open Government Licence - Canada; our batch-1 note recorded non-commercial terms on elections.ca: UNRESOLVED",electors and rejected ballots seen in summary tables; poll file fields not confirmed,by voting method in summary tables; poll file unknown,only official seen,2025 (batch 1; not scored),READ,Best one-contest test bed in Canada. Poll numbers may change at redistribution (unconfirmed).
+Alberta,Elections Alberta,one seat one round; referendums,voting area,Excel per division on the official results site; no bulk file found for elections,non-commercial (our batch-1 note); none stated on the results page,unknown,unknown,unofficial and official sites both exist,2026 referendum (first published and final); 2023 election (batch 1; not scored),READ,
+British Columbia,Elections BC,one seat one round,voting area (to 2020); voting place (after),CSV on the BC Data Catalogue with a data dictionary (Apr 2025),Elections BC Open Data Licence v1.0 (own licence; terms not read),unknown,unknown,unknown,no,SNIPPET,Format changed after 2020.
+Ontario,Elections Ontario,one seat one round,poll (official returns),PDF or CSV official returns; district reports PDF/XLSX,not stated,electors; turnout; declined; rejected; unmarked (district page),unknown,election-night results have no poll breakdown,no,READ,
+Quebec,Elections Quebec,one seat one round,section de vote (not confirmed public),open data behind a user licence agreement,user licence agreement (not read),unknown,unknown,unknown,no,SNIPPET,
+Saskatchewan,Elections SK,one seat one round,poll,CSV sent to parties under embargo until the Statement of Votes; no public page found,none,unknown,unknown,an early copy exists (to parties),no,READ,
+Manitoba,Elections Manitoba,one seat one round,voting area,PDF Statement of Votes only,not stated,unknown,unknown,unknown,no,READ,
+United States (compilation),MIT Election Data and Science Lab,long ballot,precinct,Harvard Dataverse (2018 and 2020 precinct releases),CC0 per an aggregator page (not confirmed),varies by state,some states,final only,no (download-by-hand list: 2020),SNIPPET,
+United States (compilation),OpenElections,long ballot,precinct (uneven by state),GitHub: CSV data repos and original source repos,"""free to anyone""; no named licence",varies,varies,final,no,READ,
+United States (compilation),VEST / UF Election Lab,long ballot,precinct with boundaries,state files with DOIs,CC BY-NC-ND 4.0 on some 2016-2020 sets (mixed; check each),votes only,no,final,no,SNIPPET,Non-commercial and no-derivatives on some sets.
+North Carolina,State Board of Elections,long ballot,precinct,ZIP per election 2000-2026 with layout files,no licence; disclaimer and terms of use,five counts per row: election day; mail; early; provisional; total,yes,unknown,no,READ,"Precinct-sorted files have ""statistical noise"" added; May 2024 withheld for ballot secrecy. Best open file with a channel split."
+Oklahoma,State Election Board,long ballot,precinct,fixed-width ZIPs (only 2010 listed),Copyright State of Oklahoma,unknown,unknown,unknown,no,READ,
+United Kingdom,returning officers,one seat one round,constituency only,none at station level,not stated,,,,no,SNIPPET,Ballot boxes are mixed before counting: station results do not exist.
+Ireland,returning officers,transferable vote,constituency (PDF),Oireachtas results PDFs,not stated,,,,no,SNIPPET,Whether box tallies are public: unknown.
+Australia,AEC,preferential (House); transferable (Senate),polling place,CSV per state: first preferences; two-candidate and two-party counts by polling place; polling-places file,no licence text seen (copyright footer),informal votes: unknown,declaration votes in separate files,site flags preliminary against final; archives unknown,no,READ,House and Senate at the same polling place: two contests to compare.
+New Zealand,Electoral Commission,two votes on one ballot,voting place,results archive site (refused our script: on the download-by-hand list),not stated,unknown,advance votes separate,preliminary and official both published,no,SNIPPET / BLOCKED,2023 official results were amended after publication: a file with known corrected mistakes.
+India,Election Commission; state offices,one seat one round,polling station (Form 20),PDF per constituency,not stated,,,,no,SNIPPET,
+South Africa,IEC,two or three ballots; party lists,voting district,unknown,,,,,no,SNIPPET,
+Spain,Interior Ministry,party lists,mesa,infoelectoral download area,not stated,unknown,unknown,unknown,no (download-by-hand list: 2023),SNIPPET,
+Italy,Interior Ministry (Eligendo),party lists; referendums,section,Excel; CSV reported to work for turnout only,none found,,,,no,SNIPPET,
+Belgium,,party lists,counting office (not polling station),,,,,,no,SNIPPET,
+Austria,Interior Ministry,party lists,municipality (Sprengel in municipal PDFs),,,,postal ballots folded into municipal totals,,no,SNIPPET,
+Switzerland,Federal Statistical Office,party lists; popular votes,municipality,opendata.swiss CSV and JSON,varies per dataset (not read),postal counts by municipality,yes (municipality),provisional JSON separate,popular votes (final),SNIPPET,No polling-station level exists.
+Sweden,Valmyndigheten,party lists (three levels on one day),valdistrikt (6264 in 2022),format not confirmed,,,,,no,SNIPPET,Three elections on one day: contests to compare.
+Norway,Valgdirektoratet,party lists,stemmekrets,no CSV confirmed,,,,,no,SNIPPET,12% of election-day voters voted outside their home district (reported).
+Denmark,Danmarks Statistik,party lists with personal votes,afstemningsomrade,StatBank; XML on election night,,,,XML on election night,no,SNIPPET,
+Finland,Statistics Finland,open lists,voting district,PxWeb tables (partial),not read,,advance voters table,,no,SNIPPET,
+Estonia,valimised.ee,open lists,polling station,official open data 2014-2019; 2023 unconfirmed,not read,,e-votes and paper apart,,no,SNIPPET,
+Latvia,CVK,party lists,polling station,file link not found,,,,,no,SNIPPET,
+Czechia,Czech Statistical Office,party lists; Senate (one seat two rounds); president,okrsek,XML with schema at volby.gov.cz/opendata: Chamber 2002-2025; Senate 2008-2026; president 2013-2023,terms of the statistical office (not read); our batch-1 note says CC BY,registered voters; envelopes issued; valid votes (reported),unknown,XML batches every few minutes on election night; archive unknown,2025 Chamber (batch 1; not scored),READ,Senate: one seat and two rounds at okrsek level.
+Slovakia,Statistical Office,party lists,okrsok,XLSX/ODS/CSV ZIP (2023; EP 2024),not read,,,,no,SNIPPET,
+Hungary,National Election Office,single seats plus list,polling station,ZIP of legally valid results (2022),none on the page,not stated,not stated,,no,READ,Two votes on one ballot.
+Israel,Central Elections Committee,party lists,ballot box,two CSVs per Knesset election on data.gov.il (third-party claim),,,,,no (download-by-hand list: 2022),SNIPPET,
+Mexico,INE,long ballot,casilla,computos2024 CSVs (casilla level unconfirmed),,,,PREP and district counts both exist per casilla,no,SNIPPET,First count and legal count for every casilla: the largest before-and-after pair known.
+Brazil,TSE,two rounds; long ballot,polling section,one CSV per state per year; machine tally (boletim de urna) per state per round,Creative Commons Attribution,not on the page,,one publication after each round,no,READ / SNIPPET,Key is state + municipality + zone + section.
+Argentina,DINE,primary; general; run-off,mesa,ZIP of CSVs on datos.gob.ar; API,Creative Commons Attribution 4.0,electors per table,,provisional is what is published; final scrutiny separate,no,SNIPPET,
+Chile,Servel,,mesa,scanned sheets per mesa; open data not confirmed,,,,,no,SNIPPET,
+Colombia,Registraduria,,mesa,scanned E-14 forms; no bulk file found,,,,preconteo and escrutinio differ,no,SNIPPET,
+Peru,ONPE,,mesa,mesa-by-mesa 2021 on the national open-data site,,,,,2018 referendum (batch 1; not scored),SNIPPET,
+Uruguay,Corte Electoral,national; run-off; departmental,circuito,CSV/XLSX/XML/JSON: 2014 2019 2024 nationals; run-offs; 2025 departmental,no licence text on the page,,,,2024 (batch 1; not scored),READ,
+South Korea,National Election Commission,president,polling district,CSV on data.go.kr (169749 rows),"""use permission range limitless""",voters; votes cast; invalid; abstentions,,one-time dataset,2025 (batch 1; not scored),READ,
+Taiwan,Central Election Commission,referendums; elections,polling station,CEC database,,,,,referendums (final),SNIPPET,
+Indonesia,KPU,five ballots,TPS,form images,,,,,no,SNIPPET,KPU admitted anomalies at 154541 polling stations in its 2024 system (reported).
+Kenya,IEBC,six ballots,polling station,form scans,,,,,no,SNIPPET,
+Nigeria,INEC,,polling unit,form images,,,,,no,SNIPPET,
+France,Interior Ministry,two rounds,bureau de vote,data.gouv.fr,open licence (as recorded in the source folder),registered; abstentions; blank; null,no,final only,2022 president both rounds,held,
+Poland,PKW,two rounds; lists; referendum same day,commission,CSV zips,all rights reserved (as recorded in the source folder),registered; cards issued; cards in the urn; invalid by reason,postal envelopes counted,as first published,2023 Sejm Senate referendum; 2025 president both rounds,held,The only file with ballots opened afterwards (252 commissions).
+Netherlands,Kiesraad,party lists,polling station,CC0 dataset,CC0,,no,final,2023; 2025 (batch 1; not scored),held,
+Germany,Bundeswahlleiterin,two votes on one ballot,polling district,btw25_wbz.zip,reuse allowed with source named,eligible; voters; invalid,postal districts apart,final only at this level,2025,held,

@@ -1,0 +1,8 @@
+﻿poll,name,question,first,second,published_share,predicted_share,standard_deviations,type,pattern,detail
+P002,Made-up poll 2,3,487,58,0.8936,0.0905,31.6,Looks swapped,Looks swapped,
+P001,Made-up poll 1,3,276,26,0.9139,0.0977,28.6,Looks swapped,Looks swapped,
+P003,Made-up poll 3,3,253,22,0.92,0.1119,27.0,Looks swapped,Looks swapped,
+P004,Made-up poll 4,3,155,23,0.8708,0.1075,22.9,Looks swapped,Looks swapped,
+P005,Made-up poll 5,3,323,84,0.7936,0.222,18.3,Looks swapped,Looks swapped,
+P006,Made-up poll 6,3,136,94,0.5913,0.1287,14.3,Same two numbers as another question,Same two numbers as another question,same as question 6
+P011,Made-up poll 11,1,66,162,0.2895,0.7113,9.9,One digit would bring it into line,One digit would bring it into line,66 to 366 in the first number

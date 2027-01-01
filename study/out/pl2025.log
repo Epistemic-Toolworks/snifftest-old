@@ -1,0 +1,6 @@
+pl2025 named base 0 s {'all': (37, 31486, 0.5979)}
+pl2025 plain base 1 s {'all': (26, 31477, 0.5475)}
+pl2025 planted all 3 s {'named': (981, 0.9929), 'plain': (887, 0.9944)}
+pl2025 named made-up 5 s {'all': 0.0}
+pl2025 plain made-up 6 s {'all': 0.0}
+done pl2025 9 s

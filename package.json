@@ -1,0 +1,12 @@
+{
+  "name": "snifftest-dev",
+  "private": true,
+  "description": "Developer tooling only: builds the vendored libraries and runs the browser tests. The app itself needs none of this.",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "shpjs": "6.2.0",
+    "three": "0.187.0"
+  }
+}

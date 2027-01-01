@@ -1,0 +1,297 @@
+{
+ "kind": "fr2022",
+ "tested_on": "France, president, 10 and 24 April 2022, by bureau de vote",
+ "threshold": 6.0,
+ "files": {
+  "polls_round1": 69682,
+  "polls_round2": 69682,
+  "matched": 69682,
+  "unmatched_share": 0.0
+ },
+ "polls": 69682,
+ "units_fitted": 3,
+ "main_options": {
+  "round2": [
+   "LE PEN",
+   "MACRON"
+  ]
+ },
+ "predictors": {
+  "named": {
+   "calibration": {
+    "round2": {
+     "form": 1,
+     "cells": [
+      1.108,
+      1.254,
+      1.034,
+      1.037,
+      1.103,
+      1.02,
+      1.064,
+      1.053,
+      0.97,
+      1.02,
+      0.95,
+      1.008,
+      1.059,
+      0.975,
+      1.025,
+      0.923,
+      0.992,
+      1.052,
+      1.026,
+      1.036,
+      0.908,
+      1.0,
+      1.013,
+      1.041,
+      1.005
+     ]
+    }
+   },
+   "real": {
+    "all": {
+     "counts_25plus": 68942,
+     "lost_nothing_to_predict_from": 54,
+     "lost_tiny_option": 4,
+     "scored": 68884,
+     "lost_total_not_usual": 4542,
+     "lost_too_close_to_even": 38767,
+     "can_be_seen": 25575,
+     "share_can_be_seen": 0.371,
+     "far_pairs": 86,
+     "marks": 86,
+     "marks_per_10k": 12.48,
+     "far_pairs_per_10k": 12.48,
+     "exchange_events": 19,
+     "marked_polls": 86,
+     "polls": 68884,
+     "marked_polls_per_10k": 12.48,
+     "tail": {
+      "3-4": 543,
+      "4-5": 145,
+      "5-6": 59,
+      "6+": 86
+     },
+     "ordinary_6plus": [
+      18.2,
+      44.5
+     ],
+     "robust_spread_of_z": 1.02,
+     "median_sd_points": 2.31,
+     "spread_fits": {
+      "round2": [
+       1,
+       1e-08,
+       1.1113566915230513
+      ]
+     }
+    }
+   },
+   "planted": {
+    "all": {
+     "planted": 3000,
+     "seen": 1094,
+     "caught_seen": 1079,
+     "marked_seen": 1094,
+     "unseen": 1906,
+     "caught_unseen": 417,
+     "new_marks_elsewhere": 1,
+     "hidden": 4,
+     "other_contest_marked": 0,
+     "by_band": {
+      "25-99": {
+       "plants": 10,
+       "caught": 10,
+       "rate": 1.0
+      },
+      "100-249": {
+       "plants": 55,
+       "caught": 52,
+       "rate": 0.9455
+      },
+      "250-499": {
+       "plants": 195,
+       "caught": 190,
+       "rate": 0.9744
+      },
+      "500-999": {
+       "plants": 779,
+       "caught": 774,
+       "rate": 0.9936
+      },
+      "1000+": {
+       "plants": 55,
+       "caught": 53,
+       "rate": 0.9636
+      }
+     },
+     "by_contest": {
+      "round2": {
+       "plants": 1094,
+       "caught": 1079,
+       "rate": 0.9863
+      }
+     },
+     "catch_rate_seen": 0.9863,
+     "marked_rate_seen": 1.0,
+     "other_contest_marked_rate": 0.0
+    }
+   },
+   "made_up": {
+    "all": {
+     "far_pairs_per_10k_mean": 0.0,
+     "far_pairs_mean": 0.0,
+     "tail_mean": {
+      "3-4": 154.1,
+      "4-5": 3.0,
+      "5-6": 0.1,
+      "6+": 0.0
+     }
+    }
+   }
+  },
+  "plain": {
+   "calibration": {
+    "round2": {
+     "form": 1,
+     "cells": [
+      1.094,
+      1.558,
+      1.494,
+      1.014,
+      0.895,
+      0.986,
+      1.06,
+      1.06,
+      0.929,
+      0.907,
+      0.989,
+      0.99,
+      1.065,
+      0.956,
+      0.887,
+      0.941,
+      0.988,
+      1.036,
+      0.993,
+      0.932,
+      0.951,
+      0.974,
+      0.987,
+      0.948,
+      0.964
+     ]
+    }
+   },
+   "real": {
+    "all": {
+     "counts_25plus": 68942,
+     "lost_nothing_to_predict_from": 54,
+     "lost_tiny_option": 27,
+     "scored": 68861,
+     "lost_total_not_usual": 4536,
+     "lost_too_close_to_even": 48057,
+     "can_be_seen": 16268,
+     "share_can_be_seen": 0.236,
+     "far_pairs": 63,
+     "marks": 63,
+     "marks_per_10k": 9.15,
+     "far_pairs_per_10k": 9.15,
+     "exchange_events": 12,
+     "marked_polls": 63,
+     "polls": 68861,
+     "marked_polls_per_10k": 9.15,
+     "tail": {
+      "3-4": 933,
+      "4-5": 268,
+      "5-6": 79,
+      "6+": 63
+     },
+     "ordinary_6plus": [
+      34.7,
+      85.5
+     ],
+     "robust_spread_of_z": 1.02,
+     "median_sd_points": 3.45,
+     "spread_fits": {
+      "round2": [
+       1,
+       0.0004638560834514978,
+       1.5173512025178015
+      ]
+     }
+    }
+   },
+   "planted": {
+    "all": {
+     "planted": 3000,
+     "seen": 695,
+     "caught_seen": 678,
+     "marked_seen": 695,
+     "unseen": 2305,
+     "caught_unseen": 405,
+     "new_marks_elsewhere": 6,
+     "hidden": 18,
+     "other_contest_marked": 0,
+     "by_band": {
+      "25-99": {
+       "plants": 4,
+       "caught": 4,
+       "rate": 1.0
+      },
+      "100-249": {
+       "plants": 17,
+       "caught": 17,
+       "rate": 1.0
+      },
+      "250-499": {
+       "plants": 96,
+       "caught": 91,
+       "rate": 0.9479
+      },
+      "500-999": {
+       "plants": 536,
+       "caught": 525,
+       "rate": 0.9795
+      },
+      "1000+": {
+       "plants": 42,
+       "caught": 41,
+       "rate": 0.9762
+      }
+     },
+     "by_contest": {
+      "round2": {
+       "plants": 695,
+       "caught": 678,
+       "rate": 0.9755
+      }
+     },
+     "catch_rate_seen": 0.9755,
+     "marked_rate_seen": 1.0,
+     "other_contest_marked_rate": 0.0
+    }
+   },
+   "made_up": {
+    "all": {
+     "far_pairs_per_10k_mean": 0.0,
+     "far_pairs_mean": 0.0,
+     "tail_mean": {
+      "3-4": 188.4,
+      "4-5": 6.0,
+      "5-6": 0.1,
+      "6+": 0.0
+     }
+    }
+   }
+  }
+ },
+ "planted_in_round1": {
+  "plants": 3000,
+  "runoff_count_marked": 2509,
+  "rate": 0.8363
+ },
+ "seconds": 17
+}

@@ -1,0 +1,230 @@
+{
+ "about": "One entry for each document in this repository. A document's title, audience, summary and order are also in its own front matter, and the tests hold the two to the same words.",
+ "documents": [
+  {
+   "path": "README.md",
+   "title": "SNIFFTEST",
+   "audience": "Anyone deciding whether to use SNIFFTEST",
+   "summary": "What SNIFFTEST is, how to run it in three steps, what kinds of vote it works on, its limits in five lines, and where everything else is written down.",
+   "order": 1,
+   "answers": [
+    "What is SNIFFTEST?",
+    "How do I run it?",
+    "What kinds of vote does it work on?",
+    "What are the two pages, and which one do I need?",
+    "Which document answers my question?",
+    "How do I build the page and run the tests?"
+   ]
+  },
+  {
+   "path": "docs/QUICK_START.md",
+   "title": "Quick start",
+   "audience": "Anyone using the page for the first time",
+   "summary": "Drop a results file, look at the one page, then print the report or download the CSV. It takes about 30 seconds.",
+   "order": 2,
+   "answers": [
+    "How do I run a sniff test on a results file?",
+    "How do I open the page?",
+    "What does each part of the page show?",
+    "How do I read a card?",
+    "How do I print the report or download the CSV?",
+    "What is in the printed report?",
+    "What do I do when the page stops and asks?",
+    "How do I know the page works on this computer?",
+    "What happens while results are still coming in?"
+   ]
+  },
+  {
+   "path": "docs/INPUT.md",
+   "title": "The results file",
+   "audience": "Whoever prepares the results file, or writes a bridge that makes one",
+   "summary": "The one kind of file SNIFFTEST reads: a CSV with one row for each answer at each poll, its columns, its rules, and what the page says when a file breaks one.",
+   "order": 3,
+   "answers": [
+    "What file does SNIFFTEST read?",
+    "Which columns must a results file have, and which can it have?",
+    "How is a blank different from a zero?",
+    "Why was my file turned away?",
+    "How do I give the kind of vote, the areas and the ballot areas?",
+    "How does an office's own export become this file?"
+   ]
+  },
+  {
+   "path": "docs/FILES.md",
+   "title": "Your files",
+   "audience": "Whoever prepares the results file or keeps what the page saves",
+   "summary": "Where the layout of a results file is set out, what the page saves, and how to check a fingerprint.",
+   "order": 4,
+   "answers": [
+    "What must a results file look like?",
+    "Which columns does the page look for?",
+    "How do I lay out a run-off, several contests, party lists or two votes?",
+    "Which files does the page turn away, and what do I do?",
+    "How do I check that the file was read as I meant?",
+    "What does the page save, and what is in the CSV?",
+    "How do I check which results file a printed report was made from?"
+   ]
+  },
+  {
+   "path": "docs/PREPARING_YOUR_MAP.md",
+   "title": "Preparing your map",
+   "audience": "Whoever has the file of poll boundaries",
+   "summary": "What a boundary file needs, how to check that it matched the results, what the page cannot check, and how to read the flat map and the 3D height map.",
+   "order": 5,
+   "answers": [
+    "What map file does the page need?",
+    "How do I check that the map matched the right polls?",
+    "Which map files can the page not read?",
+    "What do the colours, rings and numbers on the map mean?",
+    "What does height mean on the 3D map?",
+    "What if 3D does not work?"
+   ]
+  },
+  {
+   "path": "docs/LIMITS.md",
+   "title": "Limits",
+   "audience": "Anyone relying on a mark, or deciding whether to",
+   "summary": "What a mark means, what the check cannot see, the rates measured on each kind of vote, and what has and has not been tested, for version 0.10.0.",
+   "order": 6,
+   "answers": [
+    "What does a mark mean?",
+    "What does each kind of mark say?",
+    "What can the check not see?",
+    "How big must a file be?",
+    "What does the page say about my own file?",
+    "What is the marking line?",
+    "What rates were measured for two rounds, several contests, party lists and two votes?",
+    "What do the numbers on the page mean, and not mean?",
+    "What has been tested, and what has not?"
+   ]
+  },
+  {
+   "path": "docs/FOR_IT.md",
+   "title": "For IT",
+   "audience": "IT and security staff who must approve, deploy or rebuild the page",
+   "summary": "How to check a copy against its fingerprint, the security rule and what it does not cover, where data goes, what office settings can block, and how to rebuild the page from its sources.",
+   "order": 7,
+   "answers": [
+    "How do I check that a copy of the page has not been changed?",
+    "What can the page connect to?",
+    "What does the security rule not cover?",
+    "Where does the data go, and what does the page write?",
+    "Why will the page not open on an office computer?",
+    "What should be tried first on Windows?",
+    "How do I rebuild the page from its sources?",
+    "Where is each part of the code?"
+   ]
+  },
+  {
+   "path": "SECURITY.md",
+   "title": "Security",
+   "audience": "Security staff, and anyone who has found a security problem",
+   "summary": "How the page is locked down, how it treats files from other people, what it does not protect against, and how to report a security problem privately.",
+   "order": 8,
+   "answers": [
+    "How is the page locked down?",
+    "How does the page treat files from other people?",
+    "What does the page not protect against?",
+    "How do I report a security problem?"
+   ]
+  },
+  {
+   "path": "docs/REAL_FILES.md",
+   "title": "Real results to try",
+   "audience": "Anyone who wants to test the page on published results",
+   "summary": "Where published results and boundary files can be downloaded, what to expect in them, and whose terms apply.",
+   "order": 9,
+   "answers": [
+    "Where can I download real results to try?",
+    "Where can I download boundary files?",
+    "What should I expect in a real results file?",
+    "Whose terms apply to published results?"
+   ]
+  },
+  {
+   "path": "study/RESULTS.md",
+   "title": "Other kinds of vote: what the check measured",
+   "audience": "Reviewers of the method",
+   "summary": "The study's own numbers for two rounds, several contests, party lists and two votes on one ballot, what a mark means for each, what was not measured, and how to run it again.",
+   "order": 10,
+   "answers": [
+    "What did the study of other kinds of vote measure?",
+    "How do the page's rates differ from the study's?",
+    "What was not measured?",
+    "Where did the study depart from its plan?",
+    "How do I run the study again?"
+   ]
+  },
+  {
+   "path": "vendor/README.md",
+   "title": "Outside code",
+   "audience": "IT and security staff",
+   "summary": "The one piece of code in the full page that was written by someone else, where it came from, what was changed, and how to check it.",
+   "order": 11,
+   "answers": [
+    "What code in the page was written by someone else?",
+    "What was changed in it?",
+    "How do I check it?"
+   ]
+  }
+ ],
+ "fixed": [
+  {
+   "path": "study/PROTOCOL.md",
+   "title": "Which other kinds of vote can the check claim? The plan, fixed before any fitting",
+   "audience": "Reviewers of the method",
+   "summary": "The study's plan, written before any file was opened. It is left exactly as written, so it carries no front matter. Its pass marks are retired: study/RESULTS.md gives rates and no verdict.",
+   "answers": [
+    "What did the study set out to do before it saw any data?"
+   ]
+  },
+  {
+   "path": "study/SLIPS.md",
+   "title": "What gets marked when the mistake is not a swap",
+   "audience": "Reviewers of the method",
+   "summary": "A dated study note: how often each check marks eight kinds of planted mistake other than a swap. Rates only. Left as written.",
+   "answers": [
+    "How often are mistakes other than swaps marked?"
+   ]
+  },
+  {
+   "path": "study/RACES_GATE.md",
+   "title": "Candidate races: the gated neighbour rule",
+   "audience": "Whoever ports a study check into the page",
+   "summary": "The rule for the neighbour check on candidate races, decided 20 December 2026: a station alone in its area is not marked, and an earlier result must agree. Left as written.",
+   "answers": [
+    "Which neighbour rule applies to candidate races?"
+   ]
+  }
+ ],
+ "data": [
+  {
+   "path": "app/kinds.json",
+   "holds": "The kinds of vote, what a mark means for each, and the rates measured on each published file. Rates are in kinds.<kind>.rates[]. \"planted_where_a_swap_can_be_seen\" and \"caught\" are the swaps planted where a swap would stand out clearly, and how many came back marked. \"planted_over_every_count\" and \"caught_over_every_count\" are the same over every count. \"testable_in_100\" is how many counts in 100 are ones where a swap would stand out clearly. \"named_the_right_pair_in_100\" is how many in 100 of those swaps were marked and named \"Looks swapped\". \"other_contest_marked_too_in_100\" is how many in 100 of them also marked another contest at the same poll. \"marks_per_10000\" is marks in every 10,000 counts on the file as published, and \"marked_polls_per_10000\" is polls with a mark in every 10,000 polls: how long the list is, not a score."
+  },
+  {
+   "path": "app/reference.json",
+   "holds": "Marked counts in every 10,000 for each of the 116 published votes with three or more questions."
+  },
+  {
+   "path": "app/version.json",
+   "holds": "The version of the page and the date it was built."
+  },
+  {
+   "path": "app/words.js",
+   "holds": "Every word the page shows, by key."
+  },
+  {
+   "path": "SHA256SUMS.txt",
+   "holds": "The SHA-256 fingerprint of each built page."
+  },
+  {
+   "path": "tests/corpus/kind_planted.json",
+   "holds": "The swaps planted in the four made-up files of other kinds of vote."
+  },
+  {
+   "path": "examples/planted.csv",
+   "holds": "The 7 mistakes planted in the practice vote."
+  }
+ ]
+}

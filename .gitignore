@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+wheels/
+.local/
+.claude/
+.DS_Store
+.scratch/
+node_modules/

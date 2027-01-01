@@ -1,0 +1,174 @@
+{
+ "rule": "general-v2",
+ "about": "Which kinds of vote the check has been tried on, and what it measured there. The page obeys this table. For the four kinds checked by app/kinds.js there is no verdict: the page shows these rates.",
+ "kinds": {
+  "questions": {
+   "status": "applies",
+   "what": "several questions that share the same two answers",
+   "tested": "116 published votes with three or more questions; planted swaps on 18 of them"
+  },
+  "races": {
+   "status": "untested",
+   "what": "several contests between two named candidates or parties"
+  },
+  "rounds": {
+   "status": "limits",
+   "what": "an election in two rounds: each run-off count is set against the same poll's first round",
+   "mark_means": "A mark points at the poll, not at the round: a slip in the first round marks the run-off count too.",
+   "predictors": "a fitted mix and a plain mean; a count is marked if either marks it",
+   "threshold": 6,
+   "tested": "France, president, 2022; Poland, president, 2025",
+   "rates": [
+    {
+     "file": "France, president, 2022",
+     "polls": 69682,
+     "planted_where_a_swap_can_be_seen": 1100,
+     "caught": 1099,
+     "caught_in_100": 99.9,
+     "planted_over_every_count": 3000,
+     "caught_over_every_count": 1540,
+     "caught_in_100_over_every_count": 51,
+     "named_the_right_pair_in_100": 99.55,
+     "other_contest_marked_too_in_100": 0,
+     "testable_in_100": 37,
+     "marks": 112,
+     "counts_checked": 68886,
+     "marks_per_10000": 16,
+     "marked_polls_per_10000": 16
+    },
+    {
+     "file": "Poland, president, 2025",
+     "polls": 32143,
+     "planted_where_a_swap_can_be_seen": 929,
+     "caught": 929,
+     "caught_in_100": 100.0,
+     "planted_over_every_count": 1570,
+     "caught_over_every_count": 1142,
+     "caught_in_100_over_every_count": 73,
+     "named_the_right_pair_in_100": 99.78,
+     "other_contest_marked_too_in_100": 0,
+     "testable_in_100": 60,
+     "marks": 38,
+     "counts_checked": 31495,
+     "marks_per_10000": 12,
+     "marked_polls_per_10000": 12
+    }
+   ]
+  },
+  "contests": {
+   "status": "limits",
+   "what": "several contests at one poll: each contest is set against the poll's other contests",
+   "mark_means": "A mark points at the count. A local candidate who did well for honest reasons is marked too, so the list is longer.",
+   "predictors": "a fitted mix and a plain mean; a count is marked if either marks it",
+   "threshold": 6,
+   "tested": "Poland, 2023",
+   "rates": [
+    {
+     "file": "Poland, 2023 (Sejm, party lists)",
+     "polls": 31497,
+     "planted_where_a_swap_can_be_seen": 1351,
+     "caught": 1342,
+     "caught_in_100": 99.3,
+     "planted_over_every_count": 3000,
+     "caught_over_every_count": 1770,
+     "caught_in_100_over_every_count": 59,
+     "named_the_right_pair_in_100": 95.85,
+     "other_contest_marked_too_in_100": 29.53,
+     "testable_in_100": 46,
+     "marks": 311,
+     "counts_checked": 277476,
+     "marks_per_10000": 11,
+     "marked_polls_per_10000": 70
+    },
+    {
+     "file": "Poland, 2023 (Senate, one seat a district)",
+     "polls": 31497,
+     "planted_where_a_swap_can_be_seen": 1953,
+     "caught": 1946,
+     "caught_in_100": 99.6,
+     "planted_over_every_count": 3000,
+     "caught_over_every_count": 2199,
+     "caught_in_100_over_every_count": 73,
+     "named_the_right_pair_in_100": 96.88,
+     "other_contest_marked_too_in_100": 14.39,
+     "testable_in_100": 65,
+     "marks": 1369,
+     "counts_checked": 135909,
+     "marks_per_10000": 101,
+     "marked_polls_per_10000": 238
+    }
+   ]
+  },
+  "lists": {
+   "status": "limits",
+   "what": "party lists: how two parties split is set against the other parties at the same poll",
+   "mark_means": "A mark points at the count, but the prediction is loose: only about one count in five can be tested.",
+   "predictors": "a fitted mix and a plain mean; a count is marked if either marks it",
+   "threshold": 6,
+   "tested": "the Netherlands, lower house, 2023",
+   "rates": [
+    {
+     "file": "the Netherlands, lower house, 2023",
+     "polls": 10046,
+     "planted_where_a_swap_can_be_seen": 600,
+     "caught": 598,
+     "caught_in_100": 99.7,
+     "planted_over_every_count": 3000,
+     "caught_over_every_count": 1122,
+     "caught_in_100_over_every_count": 37,
+     "named_the_right_pair_in_100": 95.5,
+     "other_contest_marked_too_in_100": 0,
+     "testable_in_100": 20,
+     "marks": 202,
+     "counts_checked": 99828,
+     "marks_per_10000": 20,
+     "marked_polls_per_10000": 185
+    }
+   ]
+  },
+  "two_votes": {
+   "status": "limits",
+   "what": "two votes on one ballot: each pair of parties in one vote is set against the same pair in the other vote",
+   "mark_means": "A mark points at the poll and the pair of parties. The check can mark the wrong one of the two votes.",
+   "predictors": "a fitted mix and a plain mean; a count is marked if either marks it",
+   "threshold": 6,
+   "tested": "Germany, Bundestag, 2025",
+   "rates": [
+    {
+     "file": "Germany, Bundestag, 2025 (first vote, for a candidate)",
+     "polls": 95111,
+     "planted_where_a_swap_can_be_seen": 1929,
+     "caught": 1896,
+     "caught_in_100": 98.3,
+     "planted_over_every_count": 3000,
+     "caught_over_every_count": 2175,
+     "caught_in_100_over_every_count": 72,
+     "named_the_right_pair_in_100": 97.46,
+     "other_contest_marked_too_in_100": 7.62,
+     "testable_in_100": 63,
+     "marks": 735,
+     "counts_checked": 869936,
+     "marks_per_10000": 8.4,
+     "marked_polls_per_10000": 52
+    },
+    {
+     "file": "Germany, Bundestag, 2025 (second vote, for a party)",
+     "polls": 95111,
+     "planted_where_a_swap_can_be_seen": 1787,
+     "caught": 1712,
+     "caught_in_100": 95.8,
+     "planted_over_every_count": 3000,
+     "caught_over_every_count": 1939,
+     "caught_in_100_over_every_count": 65,
+     "named_the_right_pair_in_100": 94.68,
+     "other_contest_marked_too_in_100": 14.72,
+     "testable_in_100": 56,
+     "marks": 501,
+     "counts_checked": 1069509,
+     "marks_per_10000": 4.7,
+     "marked_polls_per_10000": 41
+    }
+   ]
+  }
+ }
+}

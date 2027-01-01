@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --ink: #1d1d1b; --ink-2: #5f5e59; --rule: #dedcd5; --panel: #f6f5f1; --first: #7a5fd0; --second: #2e9a6f; --grey: #9b9a94; --bg: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1rem; margin: 0; }
+  p { margin: 0.5rem 0; }
+  .sub, .note { color: var(--ink-2); font-size: 0.875rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 1.25rem 0 0.5rem; }
+  .stat b { display: block; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--ink-2); font-size: 0.875rem; }
+  /* marked counts by type */
+  .types { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+  .types td { padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .types tr { cursor: pointer; }
+  .types tr:hover td { background: var(--panel); }
+  .types tr.on td { background: var(--panel); font-weight: 600; }
+  .types tr.none { color: var(--grey); cursor: default; }
+  .types .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; width: 4rem; }
+  .types .bar { width: 22%; }
+  .types .bar i { display: block; height: 0.8rem; min-width: 2px; background: var(--ink); margin-top: 0.3rem; }
+  .types .what { color: var(--ink-2); font-size: 0.875rem; font-weight: 400; }
+  .showing { margin: 0.6rem 0 0; font-size: 0.875rem; }
+  .showing button, .more button { font: inherit; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 4px; padding: 0.2rem 0.6rem; cursor: pointer; }
+  /* how much the file gives the check */
+  .fit { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; align-items: baseline; margin-top: 0.75rem; }
+  .fit b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+  /* chart */
+  .chartwrap { position: relative; max-width: 40rem; }
+  canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 0.8125rem; line-height: 1.35; padding: 0.4rem 0.55rem; border-radius: 4px; max-width: 17rem; display: none; z-index: 2; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-size: 0.8125rem; color: var(--ink-2); margin: 0.5rem 0; align-items: center; }
+  .key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .sw { display: inline-block; width: 0.85rem; height: 0.85rem; }
+  .sw.first { background: var(--first); } .sw.second { background: var(--second); }
+  .sw.mirror { background: linear-gradient(90deg, var(--first) 50%, var(--second) 50%); opacity: 0.38; }
+  .sw.dens { background: var(--grey); }
+  .sw.dot { border-radius: 50%; border: 2px solid var(--ink); background: var(--bg); }
+  .sw.dot.full { background: var(--ink); }
+  .sw.tick { width: 3px; background: var(--ink); }
+  .sw.line { width: 1.4rem; height: 0; border-top: 2px solid var(--ink); }
+  .sw.dash { width: 1.4rem; height: 0; border-top: 2px dotted var(--ink); }
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+  .card { border: 1px solid var(--rule); border-radius: 6px; padding: 0.85rem 0.9rem; break-inside: avoid; }
+  .card.hit { outline: 3px solid var(--ink); }
+  .card header { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; }
+  .card .q { color: var(--ink-2); font-size: 0.875rem; }
+  .chip { display: inline-block; font-size: 0.75rem; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.05rem 0.55rem; margin-top: 0.35rem; }
+  .chip.swapped { background: var(--ink); color: #fff; }
+  .nums { display: grid; grid-template-columns: max-content 1fr; gap: 0 0.75rem; font-size: 0.9375rem; margin: 0.6rem 0; font-variant-numeric: tabular-nums; }
+  .nums dt { color: var(--ink-2); } .nums dd { margin: 0; font-weight: 600; }
+  table.bars { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  table.bars th { font-weight: 600; color: var(--ink-2); padding: 0 0.3rem 0.2rem; }
+  table.bars td { padding: 0.13rem 0.3rem; white-space: nowrap; }
+  table.bars .l { color: var(--ink-2); max-width: 7rem; overflow: hidden; text-overflow: ellipsis; }
+  table.bars .a { text-align: right; color: #5a40b8; } table.bars .b { text-align: left; color: #1c7451; }
+  table.bars .cell { width: 100%; }
+  .bar2 { position: relative; display: flex; height: 0.95rem; background: var(--panel); }
+  .bar2 i { display: block; height: 100%; }
+  .bar2 .f { background: var(--first); } .bar2 .s { background: var(--second); }
+  .bar2 .t { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+  .bar2 .half { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dotted rgba(0,0,0,0.45); }
+  tr.mark td { font-weight: 700; } tr.mark .l { color: var(--ink); }
+  tr.mark .bar2 { outline: 2px solid var(--ink); outline-offset: 1px; }
+  tr.twin td { font-weight: 700; } tr.twin .l { color: var(--ink); }
+  tr.twin .bar2 { outline: 2px dashed var(--ink); outline-offset: 1px; }
+  tr.alt td { color: var(--ink-2); font-style: italic; } tr.alt .bar2 i { opacity: 0.38; }
+  .why { font-size: 0.8125rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+  .more { margin-top: 1rem; display: flex; gap: 0.6rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8125rem; }
+  @media print { .more, .showing button { display: none; } .types tr { cursor: default; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
+  <p class="note">A count is one question at one poll. A count is marked when it sits 6 or more standard deviations from what the same poll's other answers predict. A mark means “check this against paper”. It does not mean the count is wrong: only the paper record can show that.</p>
+
+  <h2>1. Marked counts by type</h2>
+  <table class="types" id="types"></table>
+  <p class="showing" id="showing"></p>
+
+  <h2>2. Every count against its prediction</h2>
+  <div class="fit" id="fit"></div>
+  <p class="note" id="fitnote"></p>
+  <div class="key" id="chartkey"></div>
+  <div class="chartwrap"><canvas id="chart" width="640" height="640"></canvas><div class="tip" id="tip"></div></div>
+  <p class="note">A count that matches its prediction sits on the solid line. A count whose two numbers were written in each other's place lands on the dotted line. Point at a marked count for its numbers; click it to open its card.</p>
+
+  <h2>3. Each marked count, farthest first</h2>
+  <div class="key" id="cardkey"></div>
+  <div class="cards" id="cards"></div>
+  <div class="more" id="more"></div>
+
+  <footer id="foot"></footer>
+</main>
+<script>
+"use strict";
+const D = /*__DATA__*/null;
+const KW = D.kind_words, KEYS = Object.keys(KW), FIRST = D.labels[0], SECOND = D.labels[1];
+const fmt = (n) => Number(n).toLocaleString("en-CA");
+const pct = (v) => Math.round(v * 100) + "%";
+const qname = (q) => (/^\d+$/.test(q) ? "Question " + q : q);
+const qshort = (q) => (/^\d+$/.test(q) ? "Q" + q : q);
+// Build an element: el("p", {class: "x"}, "text", child, ...). Text is never read as HTML.
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "style") e.style.cssText = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const $ = (id) => document.getElementById(id);
+const state = {kind: null, shown: 40, hit: -1};
+const visible = () => D.items.map((d, i) => [d, i]).filter(([d]) => !state.kind || d.kind === state.kind);
+
+// ---- top of the page
+$("title").textContent = D.title;
+$("sub").textContent = `${D.file} · checked ${D.when} · ${fmt(D.polls)} polls, ${D.questions.length} questions`;
+$("stats").append(
+  el("div", {class: "stat"}, el("b", {}, fmt(D.counts)), el("span", {}, "counts checked")),
+  el("div", {class: "stat"}, el("b", {}, fmt(D.anomalies)), el("span", {}, "marked")),
+  el("div", {class: "stat"}, el("b", {}, fmt(D.kinds.swapped)), el("span", {}, "look swapped")));
+
+// ---- 1. by type
+function drawTypes() {
+  const top = Math.max(1, ...KEYS.map((k) => D.kinds[k]));
+  $("types").replaceChildren(...KEYS.map((k) => {
+    const n = D.kinds[k];
+    return el("tr", {class: (n ? "" : "none") + (state.kind === k ? " on" : ""), onclick: () => { if (!n) return; state.kind = state.kind === k ? null : k; state.shown = 40; redraw(); }},
+      el("td", {class: "n"}, fmt(n)), el("td", {class: "bar"}, n ? el("i", {style: `width:${(100 * n / top).toFixed(1)}%`}) : null),
+      el("td", {}, KW[k][0], el("div", {class: "what"}, KW[k][1])));
+  }));
+  $("showing").replaceChildren(state.kind
+    ? el("span", {}, `Showing only: ${KW[state.kind][0]} (${fmt(D.kinds[state.kind])}). `, el("button", {onclick: () => { state.kind = null; state.shown = 40; redraw(); }}, "Show every type"))
+    : el("span", {class: "note"}, "Click a type to see only its counts on the chart and in the cards."));
+}
+
+// ---- 2. the chart
+const F = D.fit;
+$("fit").append(el("span", {}, el("b", {}, F.spread + " points"), " polls differ from one another by"), el("span", {}, el("b", {}, F.miss + " points"), " the prediction misses by"));
+$("fitnote").textContent = F.ratio != null && F.ratio >= 3
+  ? "The prediction narrows things well: the check has plenty to work with in this file."
+  : "The prediction adds little in this file: nearly every poll answered alike, or the questions do not move together. Counts that look swapped are still worth checking. Treat the other marks with caution.";
+$("chartkey").append(
+  el("span", {}, el("i", {class: "sw dens"}), "Counts close to their prediction (darker: more)"),
+  el("span", {}, el("i", {class: "sw dot full"}), "Marked: looks swapped"),
+  el("span", {}, el("i", {class: "sw dot"}), "Marked: another type"),
+  el("span", {}, el("i", {class: "sw line"}), "As predicted"),
+  el("span", {}, el("i", {class: "sw dash"}), "If the two numbers were swapped"));
+const cv = $("chart"), tip = $("tip");
+const M = {l: 52, r: 14, t: 14, b: 46};
+let geo = null;
+function drawChart() {
+  const css = Math.min(cv.parentElement.clientWidth || 640, 640), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(css * dpr); cv.height = Math.round(css * dpr); cv.style.maxWidth = css + "px";
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = css - M.l - M.r, h = css - M.t - M.b, X = (v) => M.l + v * w, Y = (v) => M.t + (1 - v) * h;
+  geo = {X, Y, css};
+  g.clearRect(0, 0, css, css);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, css, css);
+  // grid of ordinary counts
+  const n = D.grid.n, top = Math.log(1 + Math.max(1, ...D.grid.cells.map((c) => c[2])));
+  for (const [ix, iy, c] of D.grid.cells) {
+    g.fillStyle = `rgba(110,109,104,${(0.12 + 0.88 * Math.log(1 + c) / top).toFixed(3)})`;
+    g.fillRect(X(ix / n), Y((iy + 1) / n), w / n + 0.6, h / n + 0.6);
+  }
+  // frame, ticks
+  g.strokeStyle = "#c9c8c1"; g.lineWidth = 1; g.strokeRect(X(0), Y(1), w, h);
+  g.fillStyle = "#5f5e59"; g.font = "12px system-ui, sans-serif";
+  for (let t = 0; t <= 5; t++) {
+    const v = t / 5;
+    g.textAlign = "center"; g.textBaseline = "top"; g.fillText(pct(v), X(v), Y(0) + 6);
+    g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(pct(v), X(0) - 6, Y(v));
+  }
+  g.textAlign = "right"; g.textBaseline = "bottom"; g.fillText(`Predicted “${FIRST}” share, from the poll's other answers →`, X(1), css - 4);
+  g.save(); g.translate(13, Y(1)); g.rotate(-Math.PI / 2); g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(`Published “${FIRST}” share →`, 0, 0); g.restore();
+  // the two lines
+  g.strokeStyle = "#1d1d1b"; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(1), Y(1)); g.stroke();
+  g.setLineDash([2, 4]); g.beginPath(); g.moveTo(X(0), Y(1)); g.lineTo(X(1), Y(0)); g.stroke(); g.setLineDash([]);
+  // marked counts: the chosen type on top
+  const order = D.items.map((d, i) => i).sort((a, b) => (D.items[a].kind === state.kind) - (D.items[b].kind === state.kind));
+  for (const i of order) {
+    const d = D.items[i], on = !state.kind || d.kind === state.kind;
+    g.globalAlpha = on ? 1 : 0.15;
+    g.beginPath(); g.arc(X(d.pred), Y(d.share), i === state.hit ? 7 : 4.5, 0, 2 * Math.PI);
+    g.fillStyle = d.kind === "swapped" ? "#1d1d1b" : "#ffffff"; g.fill();
+    g.lineWidth = 1.6; g.strokeStyle = "#1d1d1b"; g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+function nearest(ev) {
+  const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  let best = -1, bd = 10 * 10;
+  D.items.forEach((d, i) => {
+    if (state.kind && d.kind !== state.kind) return;
+    const dx = geo.X(d.pred) - x, dy = geo.Y(d.share) - y, dd = dx * dx + dy * dy;
+    if (dd < bd) { bd = dd; best = i; }
+  });
+  return {i: best, x, y};
+}
+cv.addEventListener("mousemove", (ev) => {
+  const {i, x, y} = nearest(ev);
+  if (i < 0) { tip.style.display = "none"; return; }
+  const d = D.items[i];
+  tip.replaceChildren(el("b", {}, d.name), el("br"), `${qname(d.q)} · ${KW[d.kind][0]}`, el("br"), `Published ${pct(d.share)} “${FIRST}” · predicted ${pct(d.pred)}`);
+  tip.style.display = "block";
+  tip.style.left = Math.min(x + 12, geo.css - 200) + "px"; tip.style.top = (y + 14) + "px";
+});
+cv.addEventListener("mouseleave", () => (tip.style.display = "none"));
+cv.addEventListener("click", (ev) => { const {i} = nearest(ev); if (i >= 0) openCard(i); });
+
+// ---- 3. the cards
+$("cardkey").append(
+  el("span", {}, el("i", {class: "sw first"}), `“${FIRST}”`), el("span", {}, el("i", {class: "sw second"}), `“${SECOND}”`),
+  el("span", {}, el("i", {class: "sw tick"}), "What the poll's other answers predict"),
+  el("span", {}, el("i", {class: "sw mirror"}), "Paler bar: the numbers as they would be if the pattern were put right"));
+function barRow(label, a, b, opts = {}) {
+  const tot = (a ?? 0) + (b ?? 0), cell = el("div", {class: "bar2"});
+  if (tot > 0) cell.append(el("i", {class: "f", style: `width:${(100 * a / tot).toFixed(2)}%`}), el("i", {class: "s", style: `width:${(100 * b / tot).toFixed(2)}%`}));
+  cell.append(el("span", {class: "half"}));
+  if (opts.tick != null) cell.append(el("span", {class: "t", style: `left:${(100 * opts.tick).toFixed(2)}%`, title: `Predicted: ${pct(opts.tick)} “${FIRST}”`}));
+  return el("tr", {class: opts.cls || ""}, el("td", {class: "l", title: label}, label), el("td", {class: "a"}, a == null ? "" : fmt(a)), el("td", {class: "cell"}, cell), el("td", {class: "b"}, b == null ? "" : fmt(b)));
+}
+function card(d, i) {
+  const rows = [];
+  for (const [q, a, b, pred, far] of d.rows) {
+    const mine = q === d.q;
+    const twin = d.found === "same_numbers" && q === d.fix.same_as;
+    rows.push(barRow(qshort(q) + (twin ? " (same)" : ""), a, b, {cls: mine ? "mark" : twin ? "twin" : "", tick: far || mine ? pred : null}));
+    if (mine && d.found === "swapped") rows.push(barRow("swapped", d.b, d.a, {cls: "alt", tick: d.pred}));
+    if (mine && d.found === "one_digit") rows.push(barRow(`${fmt(d.fix.from)} → ${fmt(d.fix.to)}`, d.fix.which === "first" ? d.fix.to : d.a, d.fix.which === "second" ? d.fix.to : d.b, {cls: "alt", tick: d.pred}));
+  }
+  let why = KW[d.found][1];
+  if (d.found === "one_digit") why = `Changing ${fmt(d.fix.from)} to ${fmt(d.fix.to)} in the “${d.fix.which === "first" ? FIRST : SECOND}” number brings both the share and the number of valid ballots back in line.`;
+  if (d.found === "same_numbers") why = `Identical to this poll's two numbers on ${qname(d.fix.same_as)}.`;
+  if (d.kind === "row") why = KW.row[1] + (d.found !== "unexplained" ? ` On its own this count would read: ${KW[d.found][0].toLowerCase()}.` : "");
+  return el("article", {class: "card" + (i === state.hit ? " hit" : ""), id: "card-" + i},
+    el("header", {}, el("h3", {}, d.name), el("span", {class: "q"}, qname(d.q))),
+    el("span", {class: "chip " + d.kind}, KW[d.kind][0]),
+    el("dl", {class: "nums"},
+      el("dt", {}, "Published"), el("dd", {}, `${pct(d.share)} “${FIRST}” (${fmt(d.a)} to ${fmt(d.b)})`),
+      el("dt", {}, "Predicted"), el("dd", {}, `${pct(d.pred)} “${FIRST}”`),
+      el("dt", {}, "Apart by"), el("dd", {}, `${d.z} standard deviations`)),
+    el("table", {class: "bars"}, el("thead", {}, el("tr", {}, el("th", {}), el("th", {class: "a"}, FIRST), el("th", {}), el("th", {class: "b"}, SECOND))), el("tbody", {}, rows)),
+    el("p", {class: "why"}, why));
+}
+function drawCards() {
+  const vis = visible(), part = vis.slice(0, state.shown);
+  $("cards").replaceChildren(...part.map(([d, i]) => card(d, i)));
+  const left = vis.length - part.length;
+  $("more").replaceChildren(...(left > 0 ? [el("button", {onclick: () => { state.shown += 40; drawCards(); }}, `Show ${Math.min(40, left)} more`), el("button", {onclick: () => { state.shown = Infinity; drawCards(); }}, `Show all ${fmt(vis.length)}`)] : []));
+  if (!vis.length) $("cards").append(el("p", {class: "note"}, "Nothing was marked."));
+}
+function openCard(i) {
+  const d = D.items[i];
+  if (state.kind && d.kind !== state.kind) state.kind = null;
+  const at = visible().findIndex(([, k]) => k === i);
+  state.shown = Math.max(state.shown, at + 1); state.hit = i;
+  redraw();
+  $("card-" + i)?.scrollIntoView({behavior: "smooth", block: "center"});
+}
+function redraw() { drawTypes(); drawChart(); drawCards(); }
+window.addEventListener("resize", drawChart);
+window.addEventListener("beforeprint", () => { state.shown = Infinity; drawCards(); });
+$("foot").append(
+  el("p", {}, `How the check works: each count is predicted from the same poll's other answers, through a line of best fit over all polls. How far counts usually sit from their predictions is measured from the file itself, allowing for each poll's size. A count ${D.rule.far} or more standard deviations away is marked, then sorted by the pattern that would explain it. Counts with fewer than ${D.rule.min_valid} valid ballots are not checked${D.not_checked ? ` (and ${fmt(D.not_checked)} more could not be: too few of the poll's other answers were left to predict from)` : ""}.`),
+  el("p", {}, "This report is one file. It loads nothing from the internet and sends nothing anywhere."));
+redraw();
+// For tests: the page checks its own picture against its own numbers.
+window.__lint = {
+  data: D,
+  ok() {
+    const byKind = Object.fromEntries(KEYS.map((k) => [k, D.items.filter((d) => d.kind === k).length]));
+    const rows = [...$("types").querySelectorAll("tr")].map((tr) => Number(tr.querySelector(".n").textContent.replace(/,/g, "")));
+    const sum = KEYS.reduce((s, k) => s + D.kinds[k], 0);
+    return {kindsMatchItems: KEYS.every((k) => byKind[k] === D.kinds[k]), tableMatches: KEYS.every((k, j) => rows[j] === D.kinds[k]), sumIsMarked: sum === D.anomalies && D.items.length === D.anomalies,
+      cardsDrawn: $("cards").querySelectorAll(".card").length === Math.min(state.shown, visible().length), sortedFarthestFirst: D.items.every((d, i) => i === 0 || D.items[i - 1].z >= d.z)};
+  }
+};
+</script>
+</body>
+</html>

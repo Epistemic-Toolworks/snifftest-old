@@ -1,0 +1,8 @@
+pl2023 named base 30 s {'all': (1413, 507536, 0.5797), 'sejm': (203, 276608, 0.4768), 'senate': (688, 135578, 0.6141), 'referendum': (522, 95350, 0.7751)}
+pl2023 plain base 57 s {'all': (1010, 508529, 0.4979), 'sejm': (78, 276806, 0.3579), 'senate': (447, 135732, 0.5301), 'referendum': (485, 95991, 0.78)}
+pl2023 planted all 254 s {'named': (1855, 0.9391), 'plain': (1585, 0.9691)}
+pl2023 planted sejm 444 s {'named': (1382, 0.9168), 'plain': (1055, 0.9555)}
+pl2023 planted senate 628 s {'named': (1859, 0.9333), 'plain': (1584, 0.9495)}
+pl2023 named made-up 817 s {'all': 2.458, 'sejm': 1.37, 'senate': 2.877, 'referendum': 5.019}
+pl2023 plain made-up 1000 s {'all': 7.035, 'sejm': 5.044, 'senate': 8.579, 'referendum': 10.596}
+done pl2023 1015 s

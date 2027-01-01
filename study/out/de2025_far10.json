@@ -1,0 +1,823 @@
+{
+ "kind": "de2025",
+ "tested_on": "Germany, Bundestag, 23 February 2025, first and second votes by polling district",
+ "threshold": 10.0,
+ "files": {
+  "polls": 95111,
+  "unmatched_share": 0.0
+ },
+ "polls": 95111,
+ "units_fitted": 6336,
+ "main_options": {
+  "first_vote": [
+   "AfD",
+   "BSW",
+   "CDU",
+   "CSU",
+   "Die Linke",
+   "FDP",
+   "FREIE W\u00c4HLER",
+   "GR\u00dcNE",
+   "SPD",
+   "SSW",
+   "\u00dcbrige"
+  ],
+  "second_vote": [
+   "AfD",
+   "BSW",
+   "CDU",
+   "CSU",
+   "Die Linke",
+   "FDP",
+   "FREIE W\u00c4HLER",
+   "GR\u00dcNE",
+   "SPD",
+   "SSW"
+  ]
+ },
+ "predictors": {
+  "named": {
+   "calibration": {
+    "first_vote": {
+     "form": 1,
+     "cells": [
+      1.036,
+      1.055,
+      1.077,
+      1.089,
+      1.096,
+      1.034,
+      1.044,
+      1.049,
+      1.044,
+      1.051,
+      1.043,
+      1.028,
+      1.034,
+      1.03,
+      1.044,
+      1.052,
+      1.009,
+      1.007,
+      0.985,
+      1.033,
+      1.03,
+      0.989,
+      0.982,
+      0.988,
+      1.021
+     ]
+    },
+    "second_vote": {
+     "form": 1,
+     "cells": [
+      1.048,
+      1.075,
+      1.079,
+      1.08,
+      1.078,
+      1.032,
+      1.064,
+      1.041,
+      1.033,
+      0.99,
+      1.037,
+      1.047,
+      1.034,
+      0.994,
+      0.98,
+      1.046,
+      1.031,
+      1.008,
+      0.99,
+      0.97,
+      1.026,
+      0.999,
+      0.989,
+      0.968,
+      0.941
+     ]
+    }
+   },
+   "real": {
+    "all": {
+     "counts_25plus": 1863651,
+     "lost_nothing_to_predict_from": 9130,
+     "lost_tiny_option": 15228,
+     "scored": 1839293,
+     "lost_total_not_usual": 40,
+     "lost_too_close_to_even": 983072,
+     "can_be_seen": 856181,
+     "share_can_be_seen": 0.4594,
+     "far_pairs": 64,
+     "marks": 61,
+     "marks_per_10k": 0.33,
+     "far_pairs_per_10k": 0.35,
+     "exchange_events": 5,
+     "marked_polls": 51,
+     "polls": 94925,
+     "marked_polls_per_10k": 5.37,
+     "tail": {
+      "3-4": 19734,
+      "4-5": 4096,
+      "5-6": 1152,
+      "6+": 775
+     },
+     "ordinary_6plus": [
+      313.9,
+      785.6
+     ],
+     "robust_spread_of_z": 1.029,
+     "median_sd_points": 2.97,
+     "spread_fits": {
+      "first_vote": [
+       1,
+       1e-08,
+       0.7605557115085726
+      ],
+      "second_vote": [
+       1,
+       1e-08,
+       0.7747322126602388
+      ]
+     }
+    },
+    "first_vote": {
+     "counts_25plus": 871764,
+     "lost_nothing_to_predict_from": 4179,
+     "lost_tiny_option": 7921,
+     "scored": 859664,
+     "lost_total_not_usual": 20,
+     "lost_too_close_to_even": 426882,
+     "can_be_seen": 432762,
+     "share_can_be_seen": 0.4964,
+     "far_pairs": 50,
+     "marks": 49,
+     "marks_per_10k": 0.57,
+     "far_pairs_per_10k": 0.58,
+     "exchange_events": 3,
+     "marked_polls": 41,
+     "polls": 94907,
+     "marked_polls_per_10k": 4.32,
+     "tail": {
+      "3-4": 9650,
+      "4-5": 2108,
+      "5-6": 674,
+      "6+": 506
+     },
+     "ordinary_6plus": [
+      200.2,
+      493.4
+     ],
+     "robust_spread_of_z": 1.034,
+     "median_sd_points": 2.84,
+     "spread_fits": {
+      "first_vote": [
+       1,
+       1e-08,
+       0.7605557115085726
+      ]
+     }
+    },
+    "second_vote": {
+     "counts_25plus": 991887,
+     "lost_nothing_to_predict_from": 4951,
+     "lost_tiny_option": 7307,
+     "scored": 979629,
+     "lost_total_not_usual": 20,
+     "lost_too_close_to_even": 556190,
+     "can_be_seen": 423419,
+     "share_can_be_seen": 0.4269,
+     "far_pairs": 14,
+     "marks": 12,
+     "marks_per_10k": 0.12,
+     "far_pairs_per_10k": 0.14,
+     "exchange_events": 2,
+     "marked_polls": 10,
+     "polls": 94870,
+     "marked_polls_per_10k": 1.05,
+     "tail": {
+      "3-4": 10084,
+      "4-5": 1988,
+      "5-6": 478,
+      "6+": 269
+     },
+     "ordinary_6plus": [
+      119.9,
+      305.8
+     ],
+     "robust_spread_of_z": 1.023,
+     "median_sd_points": 3.07,
+     "spread_fits": {
+      "second_vote": [
+       1,
+       1e-08,
+       0.7747322126602388
+      ]
+     }
+    }
+   },
+   "planted": {
+    "all": {
+     "planted": 3000,
+     "seen": 1400,
+     "caught_seen": 1285,
+     "marked_seen": 1324,
+     "unseen": 1600,
+     "caught_unseen": 250,
+     "new_marks_elsewhere": 3,
+     "hidden": 5,
+     "other_contest_marked": 76,
+     "by_band": {
+      "25-99": {
+       "plants": 128,
+       "caught": 119,
+       "rate": 0.9297
+      },
+      "100-249": {
+       "plants": 795,
+       "caught": 733,
+       "rate": 0.922
+      },
+      "250-499": {
+       "plants": 437,
+       "caught": 396,
+       "rate": 0.9062
+      },
+      "500-999": {
+       "plants": 38,
+       "caught": 35,
+       "rate": 0.9211
+      },
+      "1000+": {
+       "plants": 2,
+       "caught": 2,
+       "rate": 1.0
+      }
+     },
+     "by_contest": {
+      "first_vote": {
+       "plants": 725,
+       "caught": 673,
+       "rate": 0.9283
+      },
+      "second_vote": {
+       "plants": 675,
+       "caught": 612,
+       "rate": 0.9067
+      }
+     },
+     "by_pair": {
+      "other pairs": {
+       "plants": 1297,
+       "caught": 1195,
+       "rate": 0.9214
+      },
+      "largest two": {
+       "plants": 103,
+       "caught": 90,
+       "rate": 0.8738
+      }
+     },
+     "catch_rate_seen": 0.9179,
+     "marked_rate_seen": 0.9457,
+     "other_contest_marked_rate": 0.0543
+    },
+    "first_vote": {
+     "planted": 3000,
+     "seen": 1543,
+     "caught_seen": 1440,
+     "marked_seen": 1474,
+     "unseen": 1457,
+     "caught_unseen": 241,
+     "new_marks_elsewhere": 1,
+     "hidden": 13,
+     "other_contest_marked": 67,
+     "by_band": {
+      "25-99": {
+       "plants": 140,
+       "caught": 128,
+       "rate": 0.9143
+      },
+      "100-249": {
+       "plants": 782,
+       "caught": 728,
+       "rate": 0.9309
+      },
+      "250-499": {
+       "plants": 559,
+       "caught": 522,
+       "rate": 0.9338
+      },
+      "500-999": {
+       "plants": 62,
+       "caught": 62,
+       "rate": 1.0
+      }
+     },
+     "by_contest": {
+      "first_vote": {
+       "plants": 1543,
+       "caught": 1440,
+       "rate": 0.9332
+      }
+     },
+     "by_pair": {
+      "other pairs": {
+       "plants": 1437,
+       "caught": 1340,
+       "rate": 0.9325
+      },
+      "largest two": {
+       "plants": 106,
+       "caught": 100,
+       "rate": 0.9434
+      }
+     },
+     "catch_rate_seen": 0.9332,
+     "marked_rate_seen": 0.9553,
+     "other_contest_marked_rate": 0.0434
+    },
+    "second_vote": {
+     "planted": 3000,
+     "seen": 1279,
+     "caught_seen": 1117,
+     "marked_seen": 1141,
+     "unseen": 1721,
+     "caught_unseen": 243,
+     "new_marks_elsewhere": 4,
+     "hidden": 4,
+     "other_contest_marked": 138,
+     "by_band": {
+      "25-99": {
+       "plants": 124,
+       "caught": 118,
+       "rate": 0.9516
+      },
+      "100-249": {
+       "plants": 719,
+       "caught": 637,
+       "rate": 0.886
+      },
+      "250-499": {
+       "plants": 394,
+       "caught": 331,
+       "rate": 0.8401
+      },
+      "500-999": {
+       "plants": 42,
+       "caught": 31,
+       "rate": 0.7381
+      }
+     },
+     "by_contest": {
+      "second_vote": {
+       "plants": 1279,
+       "caught": 1117,
+       "rate": 0.8733
+      }
+     },
+     "by_pair": {
+      "other pairs": {
+       "plants": 1175,
+       "caught": 1050,
+       "rate": 0.8936
+      },
+      "largest two": {
+       "plants": 104,
+       "caught": 67,
+       "rate": 0.6442
+      }
+     },
+     "catch_rate_seen": 0.8733,
+     "marked_rate_seen": 0.8921,
+     "other_contest_marked_rate": 0.1079
+    }
+   },
+   "made_up": {
+    "all": {
+     "far_pairs_per_10k_mean": 0.01,
+     "far_pairs_mean": 1.05,
+     "tail_mean": {
+      "3-4": 6473.6,
+      "4-5": 276.8,
+      "5-6": 26.1,
+      "6+": 23.4
+     }
+    },
+    "first_vote": {
+     "far_pairs_per_10k_mean": 0.0,
+     "far_pairs_mean": 0.0,
+     "tail_mean": {
+      "3-4": 3067.7,
+      "4-5": 138.4,
+      "5-6": 16.3,
+      "6+": 6.7
+     }
+    },
+    "second_vote": {
+     "far_pairs_per_10k_mean": 0.011,
+     "far_pairs_mean": 1.05,
+     "tail_mean": {
+      "3-4": 3405.9,
+      "4-5": 138.3,
+      "5-6": 9.8,
+      "6+": 16.8
+     }
+    }
+   }
+  },
+  "plain": {
+   "calibration": {
+    "first_vote": {
+     "form": 1,
+     "cells": [
+      0.919,
+      0.942,
+      0.937,
+      0.91,
+      0.855,
+      0.982,
+      1.028,
+      1.032,
+      1.009,
+      0.951,
+      1.049,
+      1.095,
+      1.112,
+      1.075,
+      0.999,
+      1.061,
+      1.133,
+      1.162,
+      1.083,
+      1.03,
+      1.057,
+      1.143,
+      1.169,
+      1.095,
+      1.019
+     ]
+    },
+    "second_vote": {
+     "form": 1,
+     "cells": [
+      0.936,
+      0.937,
+      0.931,
+      0.911,
+      0.842,
+      1.006,
+      1.029,
+      1.038,
+      1.048,
+      0.961,
+      1.04,
+      1.079,
+      1.123,
+      1.098,
+      0.991,
+      1.04,
+      1.104,
+      1.138,
+      1.105,
+      1.008,
+      1.027,
+      1.109,
+      1.131,
+      1.102,
+      0.979
+     ]
+    }
+   },
+   "real": {
+    "all": {
+     "counts_25plus": 1946691,
+     "lost_nothing_to_predict_from": 130,
+     "lost_tiny_option": 9154,
+     "scored": 1937407,
+     "lost_total_not_usual": 40,
+     "lost_too_close_to_even": 1540736,
+     "can_be_seen": 396631,
+     "share_can_be_seen": 0.2037,
+     "far_pairs": 15,
+     "marks": 15,
+     "marks_per_10k": 0.08,
+     "far_pairs_per_10k": 0.08,
+     "exchange_events": 3,
+     "marked_polls": 13,
+     "polls": 94973,
+     "marked_polls_per_10k": 1.37,
+     "tail": {
+      "3-4": 20941,
+      "4-5": 4860,
+      "5-6": 1311,
+      "6+": 656
+     },
+     "ordinary_6plus": [
+      389.9,
+      975.8
+     ],
+     "robust_spread_of_z": 1.026,
+     "median_sd_points": 5.06,
+     "spread_fits": {
+      "first_vote": [
+       1,
+       0.0004715046186841498,
+       1.7586727481974898
+      ],
+      "second_vote": [
+       1,
+       0.0005702094442087745,
+       1.6769627911161669
+      ]
+     }
+    },
+    "first_vote": {
+     "counts_25plus": 873645,
+     "lost_nothing_to_predict_from": 50,
+     "lost_tiny_option": 5067,
+     "scored": 868528,
+     "lost_total_not_usual": 20,
+     "lost_too_close_to_even": 656175,
+     "can_be_seen": 212333,
+     "share_can_be_seen": 0.243,
+     "far_pairs": 8,
+     "marks": 8,
+     "marks_per_10k": 0.09,
+     "far_pairs_per_10k": 0.09,
+     "exchange_events": 2,
+     "marked_polls": 8,
+     "polls": 94959,
+     "marked_polls_per_10k": 0.84,
+     "tail": {
+      "3-4": 9903,
+      "4-5": 2336,
+      "5-6": 666,
+      "6+": 343
+     },
+     "ordinary_6plus": [
+      210.0,
+      522.1
+     ],
+     "robust_spread_of_z": 1.029,
+     "median_sd_points": 4.87,
+     "spread_fits": {
+      "first_vote": [
+       1,
+       0.0004715046186841498,
+       1.7586727481974898
+      ]
+     }
+    },
+    "second_vote": {
+     "counts_25plus": 1073046,
+     "lost_nothing_to_predict_from": 80,
+     "lost_tiny_option": 4087,
+     "scored": 1068879,
+     "lost_total_not_usual": 20,
+     "lost_too_close_to_even": 884561,
+     "can_be_seen": 184298,
+     "share_can_be_seen": 0.1718,
+     "far_pairs": 7,
+     "marks": 7,
+     "marks_per_10k": 0.07,
+     "far_pairs_per_10k": 0.07,
+     "exchange_events": 1,
+     "marked_polls": 5,
+     "polls": 94911,
+     "marked_polls_per_10k": 0.53,
+     "tail": {
+      "3-4": 11038,
+      "4-5": 2524,
+      "5-6": 645,
+      "6+": 313
+     },
+     "ordinary_6plus": [
+      181.4,
+      457.4
+     ],
+     "robust_spread_of_z": 1.023,
+     "median_sd_points": 5.19,
+     "spread_fits": {
+      "second_vote": [
+       1,
+       0.0005702094442087745,
+       1.6769627911161669
+      ]
+     }
+    }
+   },
+   "planted": {
+    "all": {
+     "planted": 2992,
+     "seen": 618,
+     "caught_seen": 607,
+     "marked_seen": 612,
+     "unseen": 2374,
+     "caught_unseen": 375,
+     "new_marks_elsewhere": 2,
+     "hidden": 0,
+     "other_contest_marked": 4,
+     "by_band": {
+      "25-99": {
+       "plants": 16,
+       "caught": 16,
+       "rate": 1.0
+      },
+      "100-249": {
+       "plants": 312,
+       "caught": 306,
+       "rate": 0.9808
+      },
+      "250-499": {
+       "plants": 261,
+       "caught": 257,
+       "rate": 0.9847
+      },
+      "500-999": {
+       "plants": 27,
+       "caught": 26,
+       "rate": 0.963
+      },
+      "1000+": {
+       "plants": 2,
+       "caught": 2,
+       "rate": 1.0
+      }
+     },
+     "by_contest": {
+      "first_vote": {
+       "plants": 354,
+       "caught": 346,
+       "rate": 0.9774
+      },
+      "second_vote": {
+       "plants": 264,
+       "caught": 261,
+       "rate": 0.9886
+      }
+     },
+     "by_pair": {
+      "other pairs": {
+       "plants": 592,
+       "caught": 581,
+       "rate": 0.9814
+      },
+      "largest two": {
+       "plants": 26,
+       "caught": 26,
+       "rate": 1.0
+      }
+     },
+     "catch_rate_seen": 0.9822,
+     "marked_rate_seen": 0.9903,
+     "other_contest_marked_rate": 0.0065
+    },
+    "first_vote": {
+     "planted": 2997,
+     "seen": 763,
+     "caught_seen": 746,
+     "marked_seen": 759,
+     "unseen": 2234,
+     "caught_unseen": 361,
+     "new_marks_elsewhere": 1,
+     "hidden": 2,
+     "other_contest_marked": 1,
+     "by_band": {
+      "25-99": {
+       "plants": 22,
+       "caught": 21,
+       "rate": 0.9545
+      },
+      "100-249": {
+       "plants": 360,
+       "caught": 354,
+       "rate": 0.9833
+      },
+      "250-499": {
+       "plants": 343,
+       "caught": 334,
+       "rate": 0.9738
+      },
+      "500-999": {
+       "plants": 38,
+       "caught": 37,
+       "rate": 0.9737
+      }
+     },
+     "by_contest": {
+      "first_vote": {
+       "plants": 763,
+       "caught": 746,
+       "rate": 0.9777
+      }
+     },
+     "by_pair": {
+      "other pairs": {
+       "plants": 737,
+       "caught": 720,
+       "rate": 0.9769
+      },
+      "largest two": {
+       "plants": 26,
+       "caught": 26,
+       "rate": 1.0
+      }
+     },
+     "catch_rate_seen": 0.9777,
+     "marked_rate_seen": 0.9948,
+     "other_contest_marked_rate": 0.0013
+    },
+    "second_vote": {
+     "planted": 2997,
+     "seen": 485,
+     "caught_seen": 475,
+     "marked_seen": 479,
+     "unseen": 2512,
+     "caught_unseen": 337,
+     "new_marks_elsewhere": 0,
+     "hidden": 2,
+     "other_contest_marked": 2,
+     "by_band": {
+      "25-99": {
+       "plants": 19,
+       "caught": 18,
+       "rate": 0.9474
+      },
+      "100-249": {
+       "plants": 243,
+       "caught": 236,
+       "rate": 0.9712
+      },
+      "250-499": {
+       "plants": 202,
+       "caught": 201,
+       "rate": 0.995
+      },
+      "500-999": {
+       "plants": 21,
+       "caught": 20,
+       "rate": 0.9524
+      }
+     },
+     "by_contest": {
+      "second_vote": {
+       "plants": 485,
+       "caught": 475,
+       "rate": 0.9794
+      }
+     },
+     "by_pair": {
+      "other pairs": {
+       "plants": 461,
+       "caught": 451,
+       "rate": 0.9783
+      },
+      "largest two": {
+       "plants": 24,
+       "caught": 24,
+       "rate": 1.0
+      }
+     },
+     "catch_rate_seen": 0.9794,
+     "marked_rate_seen": 0.9876,
+     "other_contest_marked_rate": 0.0041
+    }
+   },
+   "made_up": {
+    "all": {
+     "far_pairs_per_10k_mean": 0.026,
+     "far_pairs_mean": 4.65,
+     "tail_mean": {
+      "3-4": 8788.8,
+      "4-5": 930.3,
+      "5-6": 192.9,
+      "6+": 98.5
+     }
+    },
+    "first_vote": {
+     "far_pairs_per_10k_mean": 0.022,
+     "far_pairs_mean": 2.15,
+     "tail_mean": {
+      "3-4": 4106.1,
+      "4-5": 447.6,
+      "5-6": 92.0,
+      "6+": 51.4
+     }
+    },
+    "second_vote": {
+     "far_pairs_per_10k_mean": 0.025,
+     "far_pairs_mean": 2.5,
+     "tail_mean": {
+      "3-4": 4682.6,
+      "4-5": 482.6,
+      "5-6": 101.0,
+      "6+": 47.2
+     }
+    }
+   }
+  }
+ },
+ "seconds": 2330
+}
